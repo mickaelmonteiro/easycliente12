@@ -906,6 +906,7 @@
           method,
           headers: {
             Authorization: `Bearer ${token}`,
+            'x-supabase-apikey': SB_KEY,
             ...(body ? { 'Content-Type': 'application/json' } : {})
           },
           body: body ? JSON.stringify(body) : undefined
@@ -1046,7 +1047,7 @@
             saveSession(null);
             showLogin(err.status === 403
               ? 'Esta conta não tem permissão de administrador.'
-              : 'Sessão expirada. Entre novamente.');
+              : (err.message || 'Sessão expirada. Entre novamente.'));
             return;
           }
           toast(err.message || 'Erro ao carregar painel.');

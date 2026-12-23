@@ -81,13 +81,31 @@ function createSupabaseClient(url, serviceKey) {
   }
 
   return {
-    async verifyUserToken(token) {
-      const r = await req('/auth/v1/user', { method: 'GET' }, {
-        apikey: serviceKey,
-        Authorization: `Bearer ${token}`
-      });
-      if (!r.ok || !r.json?.id) return null;
-      return r.json;
+    async verifyUserToken(token, clientApiKey) {
+      const candidates = [];
+      if (clientApiKey && typeof clientApiKey === 'string') candidates.push(clientApiKey.trim());
+      if (process.env.SUPABASE_ANON_KEY) candidates.push(process.env.SUPABASE_ANON_KEY.trim());
+      if (process.env.SUPABASE_PUBLISHABLE_KEY) candidates.push(process.env.SUPABASE_PUBLISHABLE_KEY.trim());
+      candidates.push(serviceKey);
+
+      const tried = new Set();
+      let lastErr = null;
+      for (const apikey of candidates) {
+        if (!apikey || tried.has(apikey)) continue;
+        tried.add(apikey);
+        const r = await req('/auth/v1/user', { method: 'GET' }, {
+          apikey,
+          Authorization: `Bearer ${token}`
+        });
+        if (r.ok && r.json?.id) {
+          return { user: r.json, error: null, status: 200 };
+        }
+        lastErr = {
+          status: r.status,
+          error: r.json?.msg || r.json?.message || r.json?.error_description || r.json?.error || r.text.slice(0, 180) || `HTTP ${r.status}`
+        };
+      }
+      return { user: null, ...(lastErr || { status: 401, error: 'Invalid session' }) };
     },
 
     async listAllUsers() {
@@ -213,9 +231,14 @@ module.exports = async function handler(req, res) {
   }
 
   const sb = createSupabaseClient(supabaseUrl, serviceKey);
-  const caller = await sb.verifyUserToken(match[1].trim());
+  const clientApiKey = req.headers['x-supabase-apikey'] || '';
+  const authResult = await sb.verifyUserToken(match[1].trim(), clientApiKey);
+  const caller = authResult.user;
   if (!caller || !caller.email) {
-    return json(res, 401, { error: 'Invalid or expired session' });
+    console.error('[api/admin] verifyUserToken failed:', authResult.status, authResult.error);
+    return json(res, 401, {
+      error: authResult.error ? `Falha ao validar sessão: ${authResult.error}` : 'Invalid or expired session'
+    });
   }
 
   const allowedAdmins = getAllowedAdmins();
