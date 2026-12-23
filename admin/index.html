@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>EasyClient — Admin</title>
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f0f0f'/%3E%3Cpath d='M9 17.5h14M9 12h9M9 23h7' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='22' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('easyclient_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch(e){}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --soft: #f3f3f1;
+      --ink: #0f0f0f;
+      --ink-2: #3a3a38;
+      --mut: #666662;
+      --line: #e6e6e3;
+      --line-strong: #d0d0cb;
+      --ok: #166534;
+      --ok-bg: #eef7f1;
+      --danger: #991b1b;
+      --danger-bg: #fdf2f2;
+      --warn: #92400e;
+      --warn-bg: #fef7ec;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04);
+      --shadow-lg: 0 28px 60px -32px rgba(0, 0, 0, .35);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        color-scheme: dark;
+        --bg: #080808;
+        --surface: #111111;
+        --soft: #181818;
+        --ink: #f5f5f3;
+        --ink-2: #d4d4d0;
+        --mut: #94948f;
+        --line: #242422;
+        --line-strong: #363632;
+        --ok: #86efac;
+        --ok-bg: #0f2417;
+        --danger: #fca5a5;
+        --danger-bg: #2a1212;
+        --warn: #fcd34d;
+        --warn-bg: #271c0b;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+        --shadow-lg: 0 28px 60px -30px rgba(0, 0, 0, .85);
+      }
+    }
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      --bg: #080808;
+      --surface: #111111;
+      --soft: #181818;
+      --ink: #f5f5f3;
+      --ink-2: #d4d4d0;
+      --mut: #94948f;
+      --line: #242422;
+      --line-strong: #363632;
+      --ok: #86efac;
+      --ok-bg: #0f2417;
+      --danger: #fca5a5;
+      --danger-bg: #2a1212;
+      --warn: #fcd34d;
+      --warn-bg: #271c0b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+      --shadow-lg: 0 28px 60px -30px rgba(0, 0, 0, .85);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Buttons & inputs */
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s, background .15s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: .88; }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn.ghost:hover { background: var(--soft); opacity: 1; }
+    .btn.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: transparent;
+    }
+    .btn.sm {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12.5px;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .icon-btn:hover { background: var(--soft); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+    .input, select.input {
+      width: 100%;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .input:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 10%, transparent);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--mut);
+      border: 1px solid var(--line);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .user-email {
+      font-size: 12.5px;
+      color: var(--mut);
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Login screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .auth-card h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+    .auth-card p.sub {
+      color: var(--mut);
+      font-size: 13.5px;
+      margin-bottom: 22px;
+    }
+    .auth-form { display: flex; flex-direction: column; gap: 14px; }
+    .auth-err {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 13px;
+    }
+    .pw-wrap { position: relative; }
+    .pw-wrap .input { padding-right: 42px; }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--mut);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+    }
+    .pw-toggle:hover { color: var(--ink); background: var(--soft); }
+
+    /* Main dashboard */
+    main.dash { padding: 28px 0 64px; }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .page-head h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .page-head p { color: var(--mut); font-size: 13.5px; }
+    .head-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi .label {
+      font-size: 12.5px;
+      color: var(--mut);
+      margin-bottom: 6px;
+    }
+    .kpi .value {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .kpi .hint {
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 4px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--mut);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Panel card & toolbar */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+    .search-box .input { height: 36px; font-size: 13.5px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--mut);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--mut);
+      background: color-mix(in srgb, var(--soft) 55%, transparent);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+    .cell-main { font-weight: 500; color: var(--ink); }
+    .cell-sub { font-size: 12px; color: var(--mut); }
+    .actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.neutral { background: var(--soft); color: var(--mut); }
+
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--mut);
+      font-size: 13.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal.wide { max-width: 640px; }
+    .modal h2 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .modal .desc { color: var(--mut); font-size: 13px; margin-bottom: 18px; }
+    .modal-form { display: flex; flex-direction: column; gap: 13px; }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    pre.code {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 400px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--ink-2);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .user-email { display: none; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="loginView" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M5 12h14M5 6.5h9M5 17.5h6"/>
+              <circle cx="18.5" cy="17.5" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>EasyClient</span>
+          <span class="admin-pill">Admin</span>
+        </div>
+        <button class="icon-btn" id="themeBtnLogin" title="Alternar tema" aria-label="Alternar tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+      <h1>Área administrativa</h1>
+      <p class="sub">Entre com sua conta de administrador para gerenciar clientes, assinaturas e eventos da Cakto.</p>
+      <form id="loginForm" class="auth-form">
+        <div id="loginErr" class="auth-err" hidden></div>
+        <div class="field">
+          <label for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" autocomplete="username" placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Senha</label>
+          <div class="pw-wrap">
+            <input id="loginPassword" class="input" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Mostrar senha">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn" id="loginSubmit" style="width:100%;height:42px;margin-top:4px;">Entrar no painel</button>
+      </form>
+      <div style="text-align:center;margin-top:16px;">
+        <a href="../" style="color:var(--mut);font-size:12.5px;text-decoration:none;">← Voltar para o site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="wrap nav">
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M5 12h14M5 6.5h9M5 17.5h6"/>
+              <circle cx="18.5" cy="17.5" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>EasyClient</span>
+          <span class="admin-pill">Admin</span>
+        </div>
+        <div class="nav-actions">
+          <span id="adminEmailLabel" class="user-email"></span>
+          <a class="btn ghost sm" href="../app/">Abrir App</a>
+          <button class="icon-btn" id="themeBtnApp" title="Alternar tema" aria-label="Alternar tema">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="btn ghost sm" id="logoutBtn">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap dash">
+      <div class="page-head">
+        <div>
+          <h1>Painel administrativo</h1>
+          <p id="lastUpdated">Carregando dados...</p>
+        </div>
+        <div class="head-btns">
+          <button class="btn ghost" id="refreshBtn">Atualizar</button>
+          <button class="btn" id="newUserBtn">+ Novo cliente</button>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="label">Total de contas</div>
+          <div class="value" id="kpiTotal">—</div>
+          <div class="hint" id="kpiSemPlano">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Assinaturas ativas</div>
+          <div class="value" id="kpiAtivos">—</div>
+          <div class="hint">Com acesso liberado hoje</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Vencidas</div>
+          <div class="value" id="kpiVencidos">—</div>
+          <div class="hint">Acesso expirado ou revogado</div>
+        </div>
+        <div class="kpi">
+          <div class="label">MRR estimado</div>
+          <div class="value" id="kpiMrr">—</div>
+          <div class="hint">Base: R$ 57,90 / assinante</div>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="users" role="tab" aria-selected="true">Clientes e assinaturas</button>
+        <button class="tab" data-tab="events" role="tab" aria-selected="false">Eventos Cakto</button>
+      </div>
+
+      <!-- USERS TAB -->
+      <section id="tabUsers" class="panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="userSearch" class="input" type="search" placeholder="Buscar por e-mail ou nome...">
+          </div>
+          <div class="chips" id="statusFilters">
+            <button class="chip active" data-filter="all">Todos</button>
+            <button class="chip" data-filter="ativo">Ativos</button>
+            <button class="chip" data-filter="vencido">Vencidos</button>
+            <button class="chip" data-filter="sem_plano">Sem plano</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Status</th>
+                <th>Ativo até</th>
+                <th>Último acesso</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody">
+              <tr><td colspan="5" class="empty">Carregando clientes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EVENTS TAB -->
+      <section id="tabEvents" class="panel" hidden>
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="eventSearch" class="input" type="search" placeholder="Filtrar por evento ou e-mail...">
+          </div>
+          <span class="cell-sub" id="eventsCount">0 eventos</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Evento</th>
+                <th>E-mail</th>
+                <th>Status</th>
+                <th style="text-align:right;">Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTbody">
+              <tr><td colspan="5" class="empty">Carregando eventos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: NOVO CLIENTE -->
+  <div id="newUserModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2>Novo cliente</h2>
+      <p class="desc">Crie uma conta manualmente e defina os dias de acesso inicial.</p>
+      <form id="newUserForm" class="modal-form">
+        <div class="field">
+          <label for="nuEmail">E-mail *</label>
+          <input id="nuEmail" class="input" type="email" placeholder="cliente@loja.com" required>
+        </div>
+        <div class="field">
+          <label for="nuNome">Nome / Loja</label>
+          <input id="nuNome" class="input" type="text" placeholder="Mercearia do João">
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="nuInvite" checked>
+          <span>Enviar convite por e-mail para o cliente criar a senha</span>
+        </label>
+        <div class="field" id="nuPasswordWrap" hidden>
+          <label for="nuPassword">Senha inicial (mín. 6 caracteres)</label>
+          <input id="nuPassword" class="input" type="password" placeholder="••••••••">
+        </div>
+        <div class="field">
+          <label for="nuDays">Dias de acesso inicial</label>
+          <input id="nuDays" class="input" type="number" min="0" max="3650" value="30">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn ghost" data-close="newUserModal">Cancelar</button>
+          <button type="submit" class="btn" id="nuSubmit">Criar cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR ASSINATURA -->
+  <div id="subModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2>Ajustar assinatura</h2>
+      <p class="desc" id="subModalEmail"></p>
+      <form id="subForm" class="modal-form">
+        <input type="hidden" id="subUserId">
+        <div class="field">
+          <label for="subDate">Data de vencimento (ativo até)</label>
+          <input id="subDate" class="input" type="date" required>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn ghost sm" data-quick-days="7">+7 dias</button>
+          <button type="button" class="btn ghost sm" data-quick-days="30">+30 dias</button>
+          <button type="button" class="btn ghost sm" data-quick-days="90">+90 dias</button>
+          <button type="button" class="btn ghost sm" data-quick-days="365">+1 ano</button>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn ghost" data-close="subModal">Cancelar</button>
+          <button type="submit" class="btn" id="subSubmit">Salvar data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PAYLOAD EVENTO -->
+  <div id="eventModal" class="modal-backdrop" hidden>
+    <div class="modal wide">
+      <h2 id="eventModalTitle">Detalhes do evento</h2>
+      <p class="desc" id="eventModalMeta"></p>
+      <pre class="code" id="eventModalJson"></pre>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="eventModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../config.js"></script>
+  <script>
+    (() => {
+      const C = window.EC || {};
+      const SB_URL = (C.url || '').replace(/\/+$/, '');
+      const SB_KEY = C.key || '';
+      const TOKEN_KEY = 'easyclient_admin_session';
+
+      const $ = id => document.getElementById(id);
+      let state = {
+        session: null,
+        today: '',
+        users: [],
+        events: [],
+        filter: 'all'
+      };
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fmtBRL(n) {
+        return Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          const [y, m, d] = iso.split('-');
+          return `${d}/${m}/${y}`;
+        }
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return '—';
+        return dt.toLocaleString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function toggleTheme() {
+        const root = document.documentElement;
+        const current = root.dataset.theme ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('easyclient_theme', next); } catch (e) {}
+      }
+
+      function saveSession(session) {
+        state.session = session;
+        try {
+          if (session) localStorage.setItem(TOKEN_KEY, JSON.stringify(session));
+          else localStorage.removeItem(TOKEN_KEY);
+        } catch (e) {}
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(TOKEN_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function sbAuthSignIn(email, password) {
+        const res = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            apikey: SB_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error_description || data.msg || 'E-mail ou senha inválidos.');
+        }
+        return data;
+      }
+
+      async function sbRefreshSession(refreshToken) {
+        if (!refreshToken) return null;
+        const res = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: {
+            apikey: SB_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ refresh_token: refreshToken })
+        });
+        if (!res.ok) return null;
+        const data = await res.json().catch(() => null);
+        if (data?.access_token) {
+          saveSession(data);
+          return data;
+        }
+        return null;
+      }
+
+      async function api(method, body = null, retried = false) {
+        const token = state.session?.access_token;
+        if (!token) throw new Error('Sessão expirada.');
+        const res = await fetch('/api/admin', {
+          method,
+          headers: {
+            Authorization: `Bearer ${token}`,
+            ...(body ? { 'Content-Type': 'application/json' } : {})
+          },
+          body: body ? JSON.stringify(body) : undefined
+        });
+
+        if (res.status === 401 && !retried && state.session?.refresh_token) {
+          const renewed = await sbRefreshSession(state.session.refresh_token);
+          if (renewed) return api(method, body, true);
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err = new Error(data.error || `Erro HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      }
+
+      function showLogin(errorMsg = '') {
+        $('loginView').hidden = false;
+        $('appView').hidden = true;
+        if (errorMsg) {
+          $('loginErr').textContent = errorMsg;
+          $('loginErr').hidden = false;
+        } else {
+          $('loginErr').hidden = true;
+        }
+      }
+
+      function showApp() {
+        $('loginView').hidden = true;
+        $('appView').hidden = false;
+      }
+
+      function statusBadge(u) {
+        if (u.is_admin) return '<span class="badge neutral">Admin</span>';
+        if (u.status === 'ativo') return '<span class="badge ok">Ativo</span>';
+        if (u.status === 'vencido') return '<span class="badge danger">Vencido</span>';
+        return '<span class="badge warn">Sem plano</span>';
+      }
+
+      function renderUsers() {
+        const q = ($('userSearch').value || '').trim().toLowerCase();
+        const rows = state.users.filter(u => {
+          if (state.filter !== 'all' && u.status !== state.filter) return false;
+          if (!q) return true;
+          return u.email.toLowerCase().includes(q) || (u.nome || '').toLowerCase().includes(q);
+        });
+
+        const tbody = $('usersTbody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty">Nenhum cliente encontrado.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(u => {
+          const subLabel = u.nome ? `${escapeHtml(u.nome)} · ${u.origem || 'manual'}` : (u.origem || 'conta');
+          return `
+            <tr>
+              <td>
+                <div class="cell-main">${escapeHtml(u.email)}</div>
+                <div class="cell-sub">${subLabel}</div>
+              </td>
+              <td>${statusBadge(u)}</td>
+              <td>${escapeHtml(fmtDate(u.ativo_ate))}</td>
+              <td class="cell-sub">${escapeHtml(fmtDate(u.last_sign_in_at))}</td>
+              <td>
+                <div class="actions">
+                  <button class="btn ghost sm" data-add30="${escapeHtml(u.id)}" title="Adicionar 30 dias">+30d</button>
+                  <button class="btn ghost sm" data-edit-sub="${escapeHtml(u.id)}">Data</button>
+                  <button class="btn ghost sm" data-reset="${escapeHtml(u.email)}" title="Enviar e-mail de senha">Senha</button>
+                  ${u.is_admin ? '' : `<button class="btn danger sm" data-revoke="${escapeHtml(u.id)}" title="Revogar acesso">Revogar</button>`}
+                  ${u.is_admin ? '' : `<button class="btn ghost sm" data-delete="${escapeHtml(u.id)}" data-email="${escapeHtml(u.email)}" title="Excluir conta">Excluir</button>`}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderEvents() {
+        const q = ($('eventSearch').value || '').trim().toLowerCase();
+        const rows = state.events.filter(ev => {
+          if (!q) return true;
+          return (ev.event || '').toLowerCase().includes(q)
+            || (ev.email || '').toLowerCase().includes(q)
+            || (ev.event_key || '').toLowerCase().includes(q);
+        });
+        $('eventsCount').textContent = `${rows.length} evento${rows.length === 1 ? '' : 's'}`;
+
+        const tbody = $('eventsTbody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty">Nenhum evento da Cakto registrado ainda.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map((ev, idx) => {
+          const st = ev.status || '';
+          const cls = st === 'processed' || st === 'granted' || st === 'revoked' ? 'ok'
+            : st === 'processing' ? 'warn'
+            : st.includes('ignored') ? 'neutral' : 'danger';
+          return `
+            <tr>
+              <td class="cell-sub">${escapeHtml(fmtDate(ev.created_at))}</td>
+              <td><div class="cell-main">${escapeHtml(ev.event)}</div><div class="cell-sub">${escapeHtml(ev.event_key)}</div></td>
+              <td>${escapeHtml(ev.email || '—')}</td>
+              <td><span class="badge ${cls}">${escapeHtml(st || 'ok')}</span></td>
+              <td style="text-align:right;">
+                <button class="btn ghost sm" data-view-event="${escapeHtml(ev.event_key)}">JSON</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function loadDashboard() {
+        $('refreshBtn').disabled = true;
+        try {
+          const data = await api('GET');
+          state.today = data.today;
+          state.users = data.users || [];
+          state.events = data.events || [];
+
+          $('adminEmailLabel').textContent = data.admin?.email || '';
+          $('kpiTotal').textContent = data.stats?.total_users ?? 0;
+          $('kpiSemPlano').textContent = `${data.stats?.sem_plano ?? 0} sem plano`;
+          $('kpiAtivos').textContent = data.stats?.ativos ?? 0;
+          $('kpiVencidos').textContent = data.stats?.vencidos ?? 0;
+          $('kpiMrr').textContent = fmtBRL(data.stats?.mrr_estimado ?? 0);
+          $('lastUpdated').textContent = `Atualizado em ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+
+          showApp();
+          renderUsers();
+          renderEvents();
+        } catch (err) {
+          if (err.status === 401 || err.status === 403) {
+            saveSession(null);
+            showLogin(err.status === 403
+              ? 'Esta conta não tem permissão de administrador.'
+              : 'Sessão expirada. Entre novamente.');
+            return;
+          }
+          toast(err.message || 'Erro ao carregar painel.');
+        } finally {
+          $('refreshBtn').disabled = false;
+        }
+      }
+
+      function addDaysStr(baseStr, days) {
+        const dt = new Date(`${baseStr}T12:00:00Z`);
+        dt.setUTCDate(dt.getUTCDate() + Number(days));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      // Wire events
+      $('themeBtnLogin').onclick = toggleTheme;
+      $('themeBtnApp').onclick = toggleTheme;
+
+      $('pwToggle').onclick = () => {
+        const inp = $('loginPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      };
+
+      $('loginForm').onsubmit = async e => {
+        e.preventDefault();
+        $('loginErr').hidden = true;
+        $('loginSubmit').disabled = true;
+        $('loginSubmit').textContent = 'Entrando...';
+        try {
+          const email = $('loginEmail').value.trim();
+          const password = $('loginPassword').value;
+          const session = await sbAuthSignIn(email, password);
+          saveSession(session);
+          await loadDashboard();
+        } catch (err) {
+          $('loginErr').textContent = err.message || 'Falha ao entrar.';
+          $('loginErr').hidden = false;
+        } finally {
+          $('loginSubmit').disabled = false;
+          $('loginSubmit').textContent = 'Entrar no painel';
+        }
+      };
+
+      $('logoutBtn').onclick = () => {
+        saveSession(null);
+        $('loginPassword').value = '';
+        showLogin();
+      };
+
+      $('refreshBtn').onclick = loadDashboard;
+      $('userSearch').oninput = renderUsers;
+      $('eventSearch').oninput = renderEvents;
+
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.tab').forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          const isUsers = btn.dataset.tab === 'users';
+          $('tabUsers').hidden = !isUsers;
+          $('tabEvents').hidden = isUsers;
+        };
+      });
+
+      document.querySelectorAll('#statusFilters .chip').forEach(chip => {
+        chip.onclick = () => {
+          document.querySelectorAll('#statusFilters .chip').forEach(c => c.classList.toggle('active', c === chip));
+          state.filter = chip.dataset.filter;
+          renderUsers();
+        };
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.onclick = () => { $(btn.dataset.close).hidden = true; };
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bg => {
+        bg.onclick = e => { if (e.target === bg) bg.hidden = true; };
+      });
+
+      // Users actions delegation
+      $('usersTbody').onclick = async e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        try {
+          if (btn.dataset.add30) {
+            const u = state.users.find(x => x.id === btn.dataset.add30);
+            if (!u) return;
+            btn.disabled = true;
+            await api('POST', {
+              action: 'set_subscription',
+              user_id: u.id,
+              add_days: 30,
+              current_ativo_ate: u.ativo_ate
+            });
+            toast(`+30 dias aplicados para ${u.email}`);
+            await loadDashboard();
+          } else if (btn.dataset.editSub) {
+            const u = state.users.find(x => x.id === btn.dataset.editSub);
+            if (!u) return;
+            $('subUserId').value = u.id;
+            $('subModalEmail').textContent = u.email;
+            $('subDate').value = u.ativo_ate || addDaysStr(state.today || new Date().toISOString().slice(0, 10), 30);
+            $('subModal').hidden = false;
+          } else if (btn.dataset.revoke) {
+            const u = state.users.find(x => x.id === btn.dataset.revoke);
+            if (!u || !confirm(`Revogar o acesso de ${u.email} imediatamente?`)) return;
+            btn.disabled = true;
+            await api('POST', { action: 'set_subscription', user_id: u.id, revoke: true });
+            toast(`Acesso revogado para ${u.email}`);
+            await loadDashboard();
+          } else if (btn.dataset.reset) {
+            const email = btn.dataset.reset;
+            if (!confirm(`Enviar link de redefinição de senha para ${email}?`)) return;
+            btn.disabled = true;
+            await api('POST', { action: 'send_reset', email });
+            toast(`E-mail de senha enviado para ${email}`);
+            btn.disabled = false;
+          } else if (btn.dataset.delete) {
+            const id = btn.dataset.delete;
+            const email = btn.dataset.email;
+            if (!confirm(`ATENÇÃO: Excluir permanentemente a conta ${email} e TODOS os dados dela?`)) return;
+            btn.disabled = true;
+            await api('POST', { action: 'delete_user', user_id: id });
+            toast(`Conta ${email} excluída.`);
+            await loadDashboard();
+          }
+        } catch (err) {
+          toast(err.message || 'Erro ao executar ação.');
+          btn.disabled = false;
+        }
+      };
+
+      // Events JSON modal
+      $('eventsTbody').onclick = e => {
+        const btn = e.target.closest('button[data-view-event]');
+        if (!btn) return;
+        const ev = state.events.find(x => x.event_key === btn.dataset.viewEvent);
+        if (!ev) return;
+        $('eventModalTitle').textContent = ev.event;
+        $('eventModalMeta').textContent = `${ev.email || 'sem e-mail'} · ${fmtDate(ev.created_at)} · ${ev.event_key}`;
+        $('eventModalJson').textContent = JSON.stringify(ev.payload || {}, null, 2);
+        $('eventModal').hidden = false;
+      };
+
+      // Quick day buttons inside subscription modal
+      document.querySelectorAll('[data-quick-days]').forEach(btn => {
+        btn.onclick = () => {
+          const base = $('subDate').value && $('subDate').value >= state.today ? $('subDate').value : state.today;
+          $('subDate').value = addDaysStr(base, Number(btn.dataset.quickDays));
+        };
+      });
+
+      $('subForm').onsubmit = async e => {
+        e.preventDefault();
+        $('subSubmit').disabled = true;
+        try {
+          await api('POST', {
+            action: 'set_subscription',
+            user_id: $('subUserId').value,
+            ativo_ate: $('subDate').value
+          });
+          $('subModal').hidden = true;
+          toast('Data de assinatura atualizada.');
+          await loadDashboard();
+        } catch (err) {
+          toast(err.message || 'Erro ao salvar data.');
+        } finally {
+          $('subSubmit').disabled = false;
+        }
+      };
+
+      // New user modal
+      $('newUserBtn').onclick = () => {
+        $('newUserForm').reset();
+        $('nuInvite').checked = true;
+        $('nuPasswordWrap').hidden = true;
+        $('nuDays').value = '30';
+        $('newUserModal').hidden = false;
+      };
+      $('nuInvite').onchange = () => {
+        $('nuPasswordWrap').hidden = $('nuInvite').checked;
+        $('nuPassword').required = !$('nuInvite').checked;
+      };
+      $('newUserForm').onsubmit = async e => {
+        e.preventDefault();
+        $('nuSubmit').disabled = true;
+        try {
+          const payload = {
+            action: 'create_user',
+            email: $('nuEmail').value.trim(),
+            nome: $('nuNome').value.trim(),
+            send_invite: $('nuInvite').checked,
+            password: $('nuInvite').checked ? '' : $('nuPassword').value,
+            days: Number($('nuDays').value || 0)
+          };
+          await api('POST', payload);
+          $('newUserModal').hidden = true;
+          toast(`Cliente ${payload.email} criado!`);
+          await loadDashboard();
+        } catch (err) {
+          toast(err.message || 'Erro ao criar cliente.');
+        } finally {
+          $('nuSubmit').disabled = false;
+        }
+      };
+
+      // Init
+      if (!SB_URL || !SB_KEY) {
+        showLogin('Configure url e key no config.js.');
+        return;
+      }
+      const saved = loadSession();
+      if (saved?.access_token) {
+        state.session = saved;
+        loadDashboard();
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
