@@ -1,47 +1,829 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EasyClient: controle de fiado para o comércio local</title>
-<style>
-:root{color-scheme:light;--bg:#fff;--ink:#000;--mut:#707070;--line:#e9e9e9;--soft:#f7f7f7}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff;--mut:#929292;--line:#222;--soft:#0c0c0c}}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:300 16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
-.w{max-width:960px;margin:auto;padding-inline:24px}section{padding-block:72px}a{color:inherit;text-decoration:none}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:24px 18px;border-bottom:1px solid var(--line)}.logo{font-size:24px;letter-spacing:-.035em}.logo span{font-weight:200}
-h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1.05}h1{font-size:clamp(44px,8vw,76px)}h2{font-size:clamp(34px,5vw,48px);text-align:center;margin-bottom:32px}h3{font-weight:500;font-size:19px;letter-spacing:-.02em}p,small{color:var(--mut)}small{display:block;font-size:13px}
-.btn{display:inline-block;font:500 15px/1 inherit;font-family:inherit;padding:15px 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:opacity .2s}.btn:hover{opacity:.8}.ghost{background:none;color:var(--ink);border-color:var(--line);padding:10px 22px}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px}.hero>div{flex:1 1 340px}.hero p{font-size:19px;margin:22px 0 32px;max-width:420px}
-.dash{position:relative;isolation:isolate;max-width:380px;margin:auto;padding-top:24px}
-.dash::before,.dash::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--ink)}.dash::before{width:150px;height:150px;top:0;right:4%;filter:blur(8px);opacity:.9}.dash::after{width:90px;height:90px;top:150px;left:-4%;filter:blur(8px);opacity:.3}
-.sum{padding:48px 32px;border-radius:32px;background:color-mix(in srgb,var(--bg) 48%,transparent);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 24px 48px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
-.big{font-size:56px;font-weight:200;letter-spacing:-.055em;line-height:1;margin-top:12px}
-ul{list-style:none;margin-top:16px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg)}li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}li:last-child{border:0}li span{flex:1}li i{font-style:normal;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}li b{font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--bg)}.card p{margin-top:6px}
-.narrow{max-width:400px;margin:auto;text-align:center}.price{font-size:64px;font-weight:200;letter-spacing:-.055em}.narrow li{justify-content:center}.narrow ul{margin:20px 0}
-label{display:block;text-align:left;font-size:13px;color:var(--mut);margin-bottom:12px}input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}input:focus{outline:2px solid var(--ink)}
-#msg{min-height:24px;margin-top:12px;font-size:14px}footer{text-align:center;padding:72px 24px;border-top:1px solid var(--line)}
-@keyframes up{from{opacity:0;translate:0 18px}}.hero>*{animation:up .65s cubic-bezier(.2,.8,.2,1) backwards}.hero>:last-child{animation-delay:.1s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<nav class="w"><span class="logo">easy<span>client</span></span><a class="btn ghost" href="#entrar">Entrar</a></nav>
-<section class="w hero"><div><h1>O fiado sem o caderno.</h1><p>Quem levou, quem pagou e quanto falta. Num toque, direto no celular.</p><a class="btn" href="https://wa.me/55XXXXXXXXXXX">Quero no meu comércio</a></div>
-<div role="img" aria-label="Painel do app com dados de exemplo"><div class="dash"><div class="sum"><p>Total a receber</p><div class="big">R$ 147,40</div></div><ul><li><i>M</i><span>Maria<small>deve</small></span><b>R$ 86,50</b></li><li><i>J</i><span>João<small>deve</small></span><b>R$ 42,00</b></li><li><i>C</i><span>Carla<small>deve</small></span><b>R$ 18,90</b></li></ul></div></div></section>
-<section class="w"><h2>Menos conta, mais controle.</h2><div class="grid"><div class="card"><h3>Cadastre</h3><p>O nome do cliente já basta.</p></div><div class="card"><h3>Anote</h3><p>Levou ou Pagou. O saldo se atualiza.</p></div><div class="card"><h3>Acompanhe</h3><p>Veja o total a receber e quem mais deve.</p></div></div></section>
-<section class="w"><h2>Um plano, um preço.</h2><div class="card narrow"><div class="price">R$ 57,90</div><p>por mês</p><ul><li>Clientes e anotações</li><li>Total a receber</li><li>Quem mais deve</li><li>Vendido e recebido no mês</li></ul><a class="btn" href="https://wa.me/55XXXXXXXXXXX">Quero assinar</a></div></section>
-<section class="w" id="entrar"><h2>Entrar na sua conta</h2><form class="card narrow" id="login"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" required></label><button class="btn">Entrar</button><p id="msg" role="status"></p></form></section>
-<footer><h2>Aposente o caderninho.</h2><a class="btn" href="https://wa.me/55XXXXXXXXXXX">Falar no WhatsApp</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script>
-const C=window.EC||{},msg=document.getElementById('msg'),form=document.getElementById('login');
-if(C.whatsapp)for(const a of document.querySelectorAll('a[href*="wa.me"]'))a.href='https://wa.me/'+C.whatsapp;
-const sb=C.url&&C.key&&window.supabase?supabase.createClient(C.url,C.key):null;
-sb?.auth.getSession().then(({data})=>{if(data.session){const a=document.querySelector('nav a');a.textContent='Abrir painel';a.href='app/'}});
-form.onsubmit=async e=>{
-  e.preventDefault();
-  if(!sb){msg.textContent='O login ainda não está ativo. Fale com a gente pelo WhatsApp.';return}
-  msg.textContent='Entrando…';
-  try{const{error}=await sb.auth.signInWithPassword({email:form.email.value,password:form.senha.value});
-    if(error)msg.textContent='Não foi possível entrar. Confira e-mail e senha.';else location.href='app/';
-  }catch{msg.textContent='Não foi possível entrar agora. Tente de novo.'}
-};
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>EasyClient — Controle de fiado simples para o comércio local</title>
+  <meta name="description" content="Substitua o caderninho de fiado. Cadastre clientes pelo nome, anote o que levaram ou pagaram em segundos e acompanhe quem mais deve direto no celular.">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="EasyClient — O fiado sem o caderno">
+  <meta property="og:description" content="Quem levou, quem pagou e quanto falta. Num toque, direto no celular.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f0f0f'/%3E%3Cpath d='M9 17.5h14M9 12h9M9 23h7' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='22' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('easyclient_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch(e){}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --soft: #f3f3f1;
+      --ink: #0f0f0f;
+      --ink-2: #3a3a38;
+      --mut: #666662;
+      --line: #e6e6e3;
+      --line-strong: #d0d0cb;
+      --ok: #166534;
+      --ok-bg: #eef7f1;
+      --danger: #991b1b;
+      --danger-bg: #fdf2f2;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04);
+      --shadow-lg: 0 28px 60px -32px rgba(0, 0, 0, .35);
+      --orb-opacity: .18;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        color-scheme: dark;
+        --bg: #080808;
+        --surface: #111111;
+        --soft: #181818;
+        --ink: #f5f5f3;
+        --ink-2: #d4d4d0;
+        --mut: #94948f;
+        --line: #242422;
+        --line-strong: #363632;
+        --ok: #86efac;
+        --ok-bg: #0f2417;
+        --danger: #fca5a5;
+        --danger-bg: #2a1212;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+        --shadow-lg: 0 28px 60px -30px rgba(0, 0, 0, .85);
+        --orb-opacity: .55;
+      }
+    }
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      --bg: #080808;
+      --surface: #111111;
+      --soft: #181818;
+      --ink: #f5f5f3;
+      --ink-2: #d4d4d0;
+      --mut: #94948f;
+      --line: #242422;
+      --line-strong: #363632;
+      --ok: #86efac;
+      --ok-bg: #0f2417;
+      --danger: #fca5a5;
+      --danger-bg: #2a1212;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+      --shadow-lg: 0 28px 60px -30px rgba(0, 0, 0, .85);
+      --orb-opacity: .55;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    .w { max-width: 1040px; margin: 0 auto; padding-inline: 24px; }
+    section { padding-block: 80px; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Skip link */
+    .skip {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--ink); color: var(--bg);
+      padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; z-index: 100;
+    }
+    .skip:focus { left: 16px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 68px;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 21px; font-weight: 300; letter-spacing: -.04em;
+    }
+    .logo span { font-weight: 500; }
+    .logo-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--ink); color: var(--bg);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 24px;
+      font-size: 14px; color: var(--mut);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    /* Typography */
+    h1, h2 { font-weight: 400; letter-spacing: -.04em; line-height: 1.06; }
+    h1 { font-size: clamp(42px, 6.8vw, 72px); font-weight: 300; letter-spacing: -.045em; }
+    h1 strong { font-weight: 500; }
+    h2 { font-size: clamp(30px, 4.4vw, 44px); text-align: center; margin-bottom: 14px; }
+    .sub-head {
+      text-align: center; color: var(--mut); font-size: 17px;
+      max-width: 520px; margin: 0 auto 44px;
+    }
+    h3 { font-weight: 500; font-size: 18px; letter-spacing: -.02em; }
+    p, small { color: var(--mut); }
+    small { display: block; font-size: 13px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 15px; font-weight: 500; line-height: 1;
+      padding: 15px 26px; min-height: 48px;
+      border-radius: 999px; border: 1px solid var(--ink);
+      background: var(--ink); color: var(--bg);
+      cursor: pointer; transition: transform .15s ease, opacity .15s ease, background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: .88; }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent; color: var(--ink); border-color: var(--line-strong);
+      padding: 10px 20px; min-height: 40px; font-size: 14px;
+    }
+    .btn-ghost:hover { background: var(--soft); opacity: 1; border-color: var(--ink); }
+    .btn-secondary {
+      background: var(--surface); color: var(--ink); border-color: var(--line-strong);
+    }
+    .btn-secondary:hover { background: var(--soft); opacity: 1; border-color: var(--ink); }
+    .btn-sm { padding: 9px 14px; min-height: 36px; font-size: 13px; }
+    .icon-btn {
+      width: 40px; height: 40px; padding: 0; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      display: grid; place-items: center; cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .icon-btn:hover { background: var(--soft); border-color: var(--line-strong); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.08fr .92fr;
+      align-items: center; gap: 56px; padding-block: 72px 84px;
+    }
+    .hero-copy p {
+      font-size: 18px; line-height: 1.55; margin: 22px 0 32px;
+      max-width: 440px; color: var(--mut);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .hero-note {
+      display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px;
+      font-size: 13px; color: var(--mut);
+    }
+    .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-note svg { color: var(--ink); }
+
+    /* Interactive Demo Card */
+    .dash-wrap { position: relative; isolation: isolate; max-width: 392px; width: 100%; margin-left: auto; padding-top: 20px; }
+    .dash-wrap::before, .dash-wrap::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%;
+      background: var(--ink); pointer-events: none;
+    }
+    .dash-wrap::before { width: 164px; height: 164px; top: -10px; right: 2%; filter: blur(26px); opacity: var(--orb-opacity); }
+    .dash-wrap::after { width: 108px; height: 108px; top: 140px; left: -6%; filter: blur(22px); opacity: calc(var(--orb-opacity) * .45); }
+    .sum-card {
+      padding: 34px 28px 28px; border-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--surface) 64%, transparent);
+      -webkit-backdrop-filter: blur(26px) saturate(1.4);
+      backdrop-filter: blur(26px) saturate(1.4);
+      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 50%, transparent), var(--shadow-lg);
+    }
+    .sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sum-top p { font-size: 13px; color: var(--ink-2); }
+    .demo-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: .02em;
+      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+      color: var(--ink-2);
+    }
+    .big {
+      font-size: 48px; font-weight: 300; letter-spacing: -.05em;
+      line-height: 1.05; margin-top: 10px; color: var(--ink);
+    }
+    .demo-hint { font-size: 12px; color: var(--mut); margin-top: 10px; }
+    .demo-list {
+      list-style: none; margin-top: 14px;
+      border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm);
+    }
+    .demo-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border-bottom: 1px solid var(--line);
+      transition: background .15s ease;
+    }
+    .demo-row:last-child { border-bottom: 0; }
+    .demo-av {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: grid; place-items: center; font-size: 14px; font-weight: 500;
+      flex-shrink: 0; color: var(--ink);
+    }
+    .demo-meta { flex: 1; min-width: 0; }
+    .demo-meta strong { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .demo-meta small { font-size: 12px; }
+    .demo-val { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .demo-val.is-ok { color: var(--ok); }
+    .demo-btns { display: flex; gap: 4px; margin-left: 6px; }
+    .demo-mini {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+      display: grid; place-items: center; cursor: pointer; font-size: 15px; line-height: 1;
+      transition: background .12s ease, border-color .12s ease, transform .12s ease;
+    }
+    .demo-mini:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .demo-mini:active { transform: scale(.92); }
+    .demo-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px; padding-inline: 6px; font-size: 12px; color: var(--mut);
+    }
+    .text-btn {
+      background: none; border: 0; padding: 4px; color: var(--mut);
+      font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    /* Steps */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 28px; background: var(--surface); box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      font-size: 12px; font-weight: 500; color: var(--mut);
+      letter-spacing: .04em; margin-bottom: 18px; display: block;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p { font-size: 15px; line-height: 1.55; }
+
+    /* Highlights band */
+    .features-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding-block: 44px;
+    }
+    .feat h3 { font-size: 15px; margin-bottom: 6px; }
+    .feat p { font-size: 14px; }
+
+    /* Pricing */
+    .narrow { max-width: 440px; margin: 0 auto; text-align: center; }
+    .price-card { padding: 36px 32px; border-radius: var(--radius-lg); border-color: var(--line-strong); }
+    .price-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-top: 4px; }
+    .price { font-size: 56px; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--ink); }
+    .price-per { font-size: 16px; color: var(--mut); }
+    .price-note { font-size: 13px; color: var(--mut); margin-top: 8px; }
+    .checklist {
+      list-style: none; margin: 26px 0 28px; text-align: left;
+      border-top: 1px solid var(--line); padding-top: 18px;
+      display: grid; gap: 12px;
+    }
+    .checklist li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 15px; color: var(--ink-2);
+    }
+    .checklist svg { flex-shrink: 0; color: var(--ink); }
+    .price-card .btn { width: 100%; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 680px; margin: 0 auto;
+      border: 1px solid var(--line); border-radius: var(--radius-md);
+      background: var(--surface); overflow: hidden;
+    }
+    details { border-bottom: 1px solid var(--line); }
+    details:last-child { border-bottom: 0; }
+    summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 24px; font-size: 16px; font-weight: 500; color: var(--ink);
+      transition: background .15s ease;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: var(--soft); }
+    summary .plus {
+      width: 24px; height: 24px; flex-shrink: 0; position: relative;
+      display: grid; place-items: center; color: var(--mut);
+      transition: transform .2s ease;
+    }
+    details[open] summary .plus { transform: rotate(45deg); color: var(--ink); }
+    details p { padding: 0 24px 20px; font-size: 15px; line-height: 1.6; color: var(--mut); }
+
+    /* Login */
+    .login-card { padding: 32px; border-radius: var(--radius-lg); text-align: left; }
+    label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); margin-bottom: 16px; }
+    .input-wrap { position: relative; margin-top: 6px; }
+    input {
+      display: block; width: 100%; font: inherit; font-size: 16px;
+      color: var(--ink); background: var(--soft);
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 13px 16px; min-height: 48px;
+      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    input:focus {
+      outline: 0; background: var(--surface); border-color: var(--ink);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 7%, transparent);
+    }
+    .has-toggle input { padding-right: 48px; }
+    .pw-toggle {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border: 0; border-radius: 10px;
+      background: transparent; color: var(--mut);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .pw-toggle:hover { color: var(--ink); background: var(--line); }
+    .login-card .btn { width: 100%; margin-top: 4px; }
+    .login-help {
+      text-align: center; font-size: 13px; color: var(--mut);
+      margin-top: 16px;
+    }
+    .login-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    #msg {
+      margin-top: 14px; font-size: 14px; border-radius: 12px;
+      padding: 10px 14px; display: none; line-height: 1.45;
+    }
+    #msg.show { display: block; }
+    #msg.info { background: var(--soft); color: var(--ink-2); }
+    #msg.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line); padding: 72px 24px 48px; text-align: center;
+    }
+    footer h2 { margin-bottom: 12px; }
+    footer p { margin-bottom: 28px; font-size: 16px; }
+    .foot-meta {
+      max-width: 1040px; margin: 56px auto 0; padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 13px; color: var(--mut);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      background: var(--ink); color: var(--bg);
+      padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 500;
+      box-shadow: 0 12px 32px -12px rgba(0,0,0,.45);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+      z-index: 90; max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Animations */
+    @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+    .hero > * { animation: up .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .hero > :last-child { animation-delay: .08s; }
+    .spin {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+      border-top-color: currentColor; animation: rot .7s linear infinite;
+    }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 48px 56px; }
+      .dash-wrap { margin: 0 auto; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .features-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      section { padding-block: 60px; }
+    }
+    @media (max-width: 460px) {
+      .w { padding-inline: 18px; }
+      .features-strip { grid-template-columns: 1fr; gap: 22px; }
+      .hero-actions .btn { width: 100%; }
+      .sum-card { padding: 28px 22px 24px; }
+      .big { font-size: 40px; }
+      .price-card { padding: 28px 22px; }
+      .login-card { padding: 24px 20px; }
+      .foot-meta { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="w nav">
+      <a class="logo" href="#" aria-label="EasyClient — início">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M5 12h14M5 6.5h9M5 17.5h6"/>
+            <circle cx="18.5" cy="17.5" r="2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        easy<span>client</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#preco">Preço</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <a class="btn btn-ghost" id="navCta" href="#entrar">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="w hero">
+      <div class="hero-copy">
+        <h1>O fiado sem o <strong>caderno.</strong></h1>
+        <p>Quem levou, quem pagou e quanto falta. Anote em segundos direto no celular e saiba exatamente quanto tem a receber.</p>
+        <div class="hero-actions">
+          <a class="btn" data-wa href="https://wa.me/55XXXXXXXXXXX">Quero no meu comércio</a>
+          <a class="btn btn-secondary" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <div class="hero-note">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Funciona no celular e no computador
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Sem instalar nada
+          </span>
+        </div>
+      </div>
+
+      <div class="dash-wrap" aria-label="Prévia interativa do EasyClient com dados fictícios">
+        <div class="sum-card">
+          <div class="sum-top">
+            <p>Total a receber</p>
+            <span class="demo-tag">Teste ao vivo</span>
+          </div>
+          <div class="big" id="demoTotal">R$ 147,40</div>
+          <p class="demo-hint">Toque em + ou − para ver o saldo atualizar na hora.</p>
+        </div>
+        <ul class="demo-list" id="demoList"></ul>
+        <div class="demo-foot">
+          <span>Dados fictícios de demonstração</span>
+          <button class="text-btn" id="demoReset" type="button">Restaurar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="w" id="como-funciona">
+      <h2>Menos conta, mais controle.</h2>
+      <p class="sub-head">Feito para o balcão do comércio local: sem planilhas complicadas, sem menu escondido, sem perder tempo.</p>
+      <div class="grid-3">
+        <article class="card">
+          <span class="step-num">01</span>
+          <h3>Cadastre pelo nome</h3>
+          <p>Não precisa pedir CPF nem preencher ficha longa. O nome do cliente já basta para começar a anotar.</p>
+        </article>
+        <article class="card">
+          <span class="step-num">02</span>
+          <h3>Anote em dois toques</h3>
+          <p>Toque em Levou ou Pagou, digite o valor e pronto. O saldo e o histórico se atualizam automaticamente.</p>
+        </article>
+        <article class="card">
+          <span class="step-num">03</span>
+          <h3>Acompanhe e cobre</h3>
+          <p>Veja o total a receber no mês, quem mais deve e envie um lembrete pronto direto pelo WhatsApp.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="w">
+      <div class="features-strip">
+        <div class="feat">
+          <h3>Sempre salvo na nuvem</h3>
+          <p>Perdeu o papel ou trocou de celular? Suas contas continuam intactas.</p>
+        </div>
+        <div class="feat">
+          <h3>Lembrete pronto</h3>
+          <p>Gere uma mensagem educada com o saldo exato para enviar no WhatsApp.</p>
+        </div>
+        <div class="feat">
+          <h3>Backup em planilha</h3>
+          <p>Exporte todos os clientes e lançamentos em CSV quando quiser.</p>
+        </div>
+        <div class="feat">
+          <h3>Só você acessa</h3>
+          <p>Login individual por loja com proteção no banco de dados.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="w" id="preco">
+      <h2>Um plano, um preço.</h2>
+      <p class="sub-head">Sem taxa por cliente cadastrado e sem letras miúdas.</p>
+      <div class="card narrow price-card">
+        <div class="price-row">
+          <span class="price">R$ 57,90</span>
+          <span class="price-per">/mês</span>
+        </div>
+        <p class="price-note">Cancele quando quiser, sem multa.</p>
+        <ul class="checklist">
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Clientes e anotações ilimitadas
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Painel com total a receber e gráfico de 7 dias
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Vendido e recebido no mês
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Lembrete de cobrança para WhatsApp
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Exportação de backup em CSV e modo escuro
+          </li>
+        </ul>
+        <a class="btn" data-wa href="https://wa.me/55XXXXXXXXXXX">Quero assinar agora</a>
+      </div>
+    </section>
+
+    <section class="w" id="duvidas">
+      <h2>Dúvidas frequentes</h2>
+      <p class="sub-head">Direto ao ponto, antes de você começar.</p>
+      <div class="faq-list">
+        <details>
+          <summary>Preciso baixar algum aplicativo?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Não. O EasyClient abre direto no navegador do celular, tablet ou computador. Você pode salvar o atalho na tela inicial do celular para abrir como app.</p>
+        </details>
+        <details>
+          <summary>Meus clientes conseguem ver os dados?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Não. O acesso é exclusivo da sua loja com e-mail e senha. Cada conta fica isolada e nenhum outro comércio vê seus clientes.</p>
+        </details>
+        <details>
+          <summary>Como começo a usar depois de assinar?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Você fala com a gente no WhatsApp, criamos seu acesso na hora e você já começa a cadastrar os clientes e registrar o fiado no mesmo dia.</p>
+        </details>
+        <details>
+          <summary>E se eu quiser parar de usar?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Sem fidelidade. Você pode exportar seus dados em CSV para guardar uma cópia no computador e cancelar quando preferir.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="w" id="entrar">
+      <h2>Entrar na sua conta</h2>
+      <p class="sub-head">Já assina o EasyClient? Acesse o painel da sua loja.</p>
+      <form class="card narrow login-card" id="login" novalidate>
+        <label for="email">
+          E-mail
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="voce@sualoja.com" required>
+        </label>
+        <label for="senha">
+          Senha
+          <div class="input-wrap has-toggle">
+            <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <button class="pw-toggle" id="pwToggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+              <svg id="pwIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+        <button class="btn" id="submitBtn" type="submit">Entrar</button>
+        <div id="msg" role="status" aria-live="polite"></div>
+        <p class="login-help">Esqueceu a senha ou ainda não tem acesso? <a data-wa href="https://wa.me/55XXXXXXXXXXX">Fale no WhatsApp</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <h2>Aposente o caderninho.</h2>
+      <p>Comece hoje a saber exatamente quanto entra e quanto falta receber.</p>
+      <a class="btn" data-wa href="https://wa.me/55XXXXXXXXXXX">Falar no WhatsApp</a>
+      <div class="foot-meta">
+        <span class="logo" style="font-size:17px">easy<span>client</span></span>
+        <span>Controle de fiado simples para o comércio local.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const C = window.EC || {};
+    const $ = id => document.getElementById(id);
+    const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // Toast feedback
+    let toastTimer;
+    function toast(text) {
+      const t = $('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    // Theme toggle
+    const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+    const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    function effectiveTheme() {
+      return document.documentElement.dataset.theme ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+    function syncThemeIcon() {
+      const dark = effectiveTheme() === 'dark';
+      $('themeIcon').innerHTML = dark ? sunPath : moonPath;
+      $('themeBtn').setAttribute('aria-label', dark ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+    }
+    syncThemeIcon();
+    $('themeBtn').onclick = () => {
+      const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('easyclient_theme', next); } catch (e) {}
+      syncThemeIcon();
+    };
+
+    // Interactive landing demo
+    const INITIAL_DEMO = [
+      { id: 'm', nome: 'Maria', saldo: 8650, step: 1500 },
+      { id: 'j', nome: 'João', saldo: 4200, step: 1200 },
+      { id: 'c', nome: 'Carla', saldo: 1890, step: 1000 }
+    ];
+    let demoData = INITIAL_DEMO.map(x => ({ ...x }));
+    function renderDemo() {
+      const total = demoData.reduce((s, d) => s + Math.max(0, d.saldo), 0);
+      $('demoTotal').textContent = brl(total);
+      $('demoList').replaceChildren(...demoData.map(d => {
+        const li = document.createElement('li');
+        li.className = 'demo-row';
+
+        const av = document.createElement('span');
+        av.className = 'demo-av';
+        av.textContent = d.nome[0];
+
+        const meta = document.createElement('div');
+        meta.className = 'demo-meta';
+        const nm = document.createElement('strong');
+        nm.textContent = d.nome;
+        const st = document.createElement('small');
+        st.textContent = d.saldo > 0 ? 'deve' : 'em dia';
+        meta.append(nm, st);
+
+        const val = document.createElement('span');
+        val.className = 'demo-val' + (d.saldo <= 0 ? ' is-ok' : '');
+        val.textContent = brl(Math.abs(d.saldo));
+
+        const btns = document.createElement('div');
+        btns.className = 'demo-btns';
+
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.className = 'demo-mini';
+        minus.textContent = '−';
+        minus.title = 'Simular pagamento de ' + brl(d.step);
+        minus.setAttribute('aria-label', 'Simular pagamento de ' + d.nome);
+        minus.onclick = () => {
+          d.saldo = Math.max(0, d.saldo - d.step);
+          renderDemo();
+        };
+
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'demo-mini';
+        plus.textContent = '+';
+        plus.title = 'Simular compra fiado de ' + brl(d.step);
+        plus.setAttribute('aria-label', 'Simular compra fiado de ' + d.nome);
+        plus.onclick = () => {
+          d.saldo += d.step;
+          renderDemo();
+        };
+
+        btns.append(minus, plus);
+        li.append(av, meta, val, btns);
+        return li;
+      }));
+    }
+    renderDemo();
+    $('demoReset').onclick = () => {
+      demoData = INITIAL_DEMO.map(x => ({ ...x }));
+      renderDemo();
+    };
+
+    // WhatsApp links (graceful fallback if config.js whatsapp is not set)
+    const waDigits = (C.whatsapp || '').replace(/\D/g, '');
+    for (const a of document.querySelectorAll('a[data-wa]')) {
+      if (waDigits) {
+        a.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent('Olá! Quero conhecer o EasyClient para o meu comércio.');
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      } else {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          toast('O número do WhatsApp ainda não foi configurado neste site.');
+        });
+      }
+    }
+
+    // Password visibility toggle
+    $('pwToggle').onclick = () => {
+      const input = $('senha');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      $('pwToggle').setAttribute('aria-pressed', String(show));
+      $('pwToggle').setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+      $('pwIcon').innerHTML = show
+        ? '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>'
+        : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+    };
+
+    // Auth / Login
+    const msg = $('msg');
+    const form = $('login');
+    const submitBtn = $('submitBtn');
+    const sb = C.url && C.key && window.supabase ? supabase.createClient(C.url, C.key) : null;
+
+    function setMsg(text, kind) {
+      if (!text) { msg.className = ''; msg.textContent = ''; return; }
+      msg.textContent = text;
+      msg.className = 'show ' + (kind || 'info');
+    }
+
+    sb?.auth.getSession().then(({ data }) => {
+      if (data?.session) {
+        const a = $('navCta');
+        a.textContent = 'Abrir painel';
+        a.href = 'app/';
+        a.classList.remove('btn-ghost');
+      }
+    }).catch(() => {});
+
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const email = form.email.value.trim();
+      const password = form.senha.value;
+      if (!email || !password) {
+        setMsg('Preencha seu e-mail e sua senha.', 'err');
+        (!email ? form.email : form.senha).focus();
+        return;
+      }
+      if (!sb) {
+        setMsg('O login ainda não está ativo. Fale com a gente pelo WhatsApp.', 'info');
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spin" aria-hidden="true"></span> Entrando…';
+      setMsg('', '');
+      try {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          setMsg('Não foi possível entrar. Confira seu e-mail e senha.', 'err');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Entrar';
+        } else {
+          location.href = 'app/';
+        }
+      } catch {
+        setMsg('Sem conexão agora. Tente novamente em instantes.', 'err');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Entrar';
+      }
+    };
+  </script>
+</body>
+</html>
