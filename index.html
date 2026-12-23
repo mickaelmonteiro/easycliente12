@@ -129,7 +129,9 @@
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 21px; font-weight: 300; letter-spacing: -.04em;
     }
-    .logo span { font-weight: 500; }
+    .logo-text { display: inline; font-weight: 300; }
+    .logo-text strong, .logo span { font-weight: 500; }
+    .logo .logo-text { font-weight: 300; }
     .logo-mark {
       width: 28px; height: 28px; border-radius: 8px;
       background: var(--ink); color: var(--bg);
@@ -760,7 +762,7 @@
             <circle cx="18.5" cy="17.5" r="2" fill="currentColor" stroke="none"/>
           </svg>
         </span>
-        easy<span>client</span>
+        <span class="logo-text">easy<strong>client</strong></span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#whatsapp">WhatsApp</a>
@@ -1051,7 +1053,7 @@
       <p>Comece hoje a saber exatamente quanto entra e quanto falta receber.</p>
       <a class="btn" data-wa href="https://wa.me/55XXXXXXXXXXX">Falar no WhatsApp</a>
       <div class="foot-meta">
-        <span class="logo" style="font-size:17px">easy<span>client</span></span>
+        <span class="logo" style="font-size:17px"><span class="logo-text">easy<strong>client</strong></span></span>
         <span>Controle de fiado simples para o comércio local.</span>
       </div>
     </div>
