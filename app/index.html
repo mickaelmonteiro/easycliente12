@@ -835,6 +835,22 @@
     </form>
   </dialog>
 
+  <!-- Set Password Modal (Supabase invite / recovery) -->
+  <dialog id="pwdDlg" aria-labelledby="pwdTitle">
+    <div class="dlg-head">
+      <h3 id="pwdTitle">Crie sua senha de acesso</h3>
+    </div>
+    <p id="pwdDesc">Sua assinatura foi confirmada! Defina uma senha para entrar no EasyClient sempre que precisar.</p>
+    <form id="pwdForm" style="display:grid;gap:10px" novalidate>
+      <input id="newPwd" type="password" autocomplete="new-password" minlength="6" placeholder="Nova senha (mín. 6 caracteres)" aria-label="Nova senha" required>
+      <input id="newPwd2" type="password" autocomplete="new-password" minlength="6" placeholder="Confirme a senha" aria-label="Confirmar nova senha" required>
+      <div class="mov-hint" id="pwdErr" role="alert"></div>
+      <div class="dlg-acts">
+        <button class="btn btn-solid" id="pwdSaveBtn" type="submit">Salvar senha e entrar</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Floating Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span id="toastTxt"></span>
@@ -1535,10 +1551,61 @@
         return;
       }
       try {
+        const rawHash = location.hash || '';
+        const hashType = (new URLSearchParams(rawHash.slice(1)).get('type') || '').toLowerCase();
+        const needsPwdSetup = hashType === 'invite' || hashType === 'recovery';
+
+        const openPwdModal = (mode) => {
+          $('pwdTitle').textContent = mode === 'recovery' ? 'Redefinir sua senha' : 'Crie sua senha de acesso';
+          $('pwdDesc').textContent = mode === 'recovery'
+            ? 'Escolha uma nova senha para continuar acessando o EasyClient.'
+            : 'Sua assinatura foi confirmada! Defina uma senha para entrar no EasyClient sempre que precisar.';
+          $('pwdErr').textContent = '';
+          $('pwdForm').reset();
+          if (!$('pwdDlg').open) $('pwdDlg').showModal();
+          setTimeout(() => $('newPwd').focus(), 40);
+        };
+
+        $('pwdDlg').addEventListener('cancel', e => e.preventDefault());
+        $('pwdForm').onsubmit = async e => {
+          e.preventDefault();
+          const p1 = $('newPwd').value;
+          const p2 = $('newPwd2').value;
+          if (p1.length < 6) {
+            $('pwdErr').textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+            $('newPwd').focus();
+            return;
+          }
+          if (p1 !== p2) {
+            $('pwdErr').textContent = 'As senhas não coincidem.';
+            $('newPwd2').focus();
+            return;
+          }
+          $('pwdErr').textContent = '';
+          $('pwdSaveBtn').disabled = true;
+          $('pwdSaveBtn').textContent = 'Salvando…';
+          try {
+            const { error: uErr } = await sb.auth.updateUser({ password: p1 });
+            if (uErr) throw uErr;
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+            $('pwdDlg').close();
+            toast('Senha salva! Bem-vindo ao EasyClient.');
+          } catch {
+            $('pwdErr').textContent = 'Não foi possível salvar a senha. Tente novamente.';
+          } finally {
+            $('pwdSaveBtn').disabled = false;
+            $('pwdSaveBtn').textContent = 'Salvar senha e entrar';
+          }
+        };
+
         sb = supabase.createClient(C.url, C.key);
+        sb.auth.onAuthStateChange(ev => {
+          if (ev === 'SIGNED_OUT') location.replace('../#entrar');
+          if (ev === 'PASSWORD_RECOVERY') openPwdModal('recovery');
+        });
         const { data: { session } } = await sb.auth.getSession();
         if (!session) { location.replace('../#entrar'); return; }
-        sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') location.replace('../#entrar'); });
+        if (needsPwdSetup) openPwdModal(hashType);
 
         const { data: plano, error } = await sb.from('assinaturas').select('ativo_ate').maybeSingle();
         if (error) throw error;

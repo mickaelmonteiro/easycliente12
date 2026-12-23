@@ -468,7 +468,7 @@
         <h1>O fiado sem o <strong>caderno.</strong></h1>
         <p>Quem levou, quem pagou e quanto falta. Anote em segundos direto no celular e saiba exatamente quanto tem a receber.</p>
         <div class="hero-actions">
-          <a class="btn" data-wa href="https://wa.me/55XXXXXXXXXXX">Quero no meu comércio</a>
+          <a class="btn" data-checkout data-wa href="https://wa.me/55XXXXXXXXXXX">Quero no meu comércio</a>
           <a class="btn btn-secondary" href="#como-funciona">Ver como funciona</a>
         </div>
         <div class="hero-note">
@@ -574,7 +574,7 @@
             Exportação de backup em CSV e modo escuro
           </li>
         </ul>
-        <a class="btn" data-wa href="https://wa.me/55XXXXXXXXXXX">Quero assinar agora</a>
+        <a class="btn" data-checkout data-wa href="https://wa.me/55XXXXXXXXXXX">Quero assinar agora</a>
       </div>
     </section>
 
@@ -745,17 +745,31 @@
       renderDemo();
     };
 
-    // WhatsApp links (graceful fallback if config.js whatsapp is not set)
+    // Forward Supabase invite / password recovery links straight to the app
+    const hashParams = new URLSearchParams((location.hash || '').slice(1));
+    const linkType = (hashParams.get('type') || '').toLowerCase();
+    if (linkType === 'invite' || linkType === 'recovery') {
+      location.replace('app/' + location.hash);
+    }
+
+    // Checkout (Cakto) and WhatsApp links
+    const checkoutUrl = (C.checkoutUrl || '').trim();
     const waDigits = (C.whatsapp || '').replace(/\D/g, '');
     for (const a of document.querySelectorAll('a[data-wa]')) {
-      if (waDigits) {
+      if (checkoutUrl && a.hasAttribute('data-checkout')) {
+        a.href = checkoutUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      } else if (waDigits) {
         a.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent('Olá! Quero conhecer o EasyClient para o meu comércio.');
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       } else {
         a.addEventListener('click', e => {
           e.preventDefault();
-          toast('O número do WhatsApp ainda não foi configurado neste site.');
+          toast(a.hasAttribute('data-checkout')
+            ? 'Configure checkoutUrl ou whatsapp no config.js.'
+            : 'O número do WhatsApp ainda não foi configurado neste site.');
         });
       }
     }
