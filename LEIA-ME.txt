@@ -1,0 +1,11 @@
+EasyClient: como colocar no ar
+
+1. Crie um projeto em supabase.com.
+2. SQL Editor: cole o conteúdo de supabase.sql e clique em Run.
+3. Authentication: desative o cadastro aberto (Allow new users to sign up).
+4. Authentication > Users > Add user: crie o e-mail e a senha do cliente (marque Auto Confirm).
+5. SQL Editor: rode o trecho comentado no fim do supabase.sql com o e-mail dele.
+6. Preencha o config.js com a URL, a chave publishable e seu WhatsApp.
+7. Envie tudo para o GitHub mantendo a pasta app, e ative o Pages.
+
+Teste antes de vender: entre com duas contas e confira que uma não vê os dados da outra.

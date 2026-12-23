@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyClient: controle de fiado para o comércio local</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mut:#707070;--line:#e9e9e9;--soft:#f7f7f7}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff;--mut:#929292;--line:#222;--soft:#0c0c0c}}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
+.w{max-width:960px;margin:auto;padding-inline:24px}section{padding-block:72px}a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:24px 18px;border-bottom:1px solid var(--line)}.logo{font-size:24px;letter-spacing:-.035em}.logo span{font-weight:200}
+h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1.05}h1{font-size:clamp(44px,8vw,76px)}h2{font-size:clamp(34px,5vw,48px);text-align:center;margin-bottom:32px}h3{font-weight:500;font-size:19px;letter-spacing:-.02em}p,small{color:var(--mut)}small{display:block;font-size:13px}
+.btn{display:inline-block;font:500 15px/1 inherit;font-family:inherit;padding:15px 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:opacity .2s}.btn:hover{opacity:.8}.ghost{background:none;color:var(--ink);border-color:var(--line);padding:10px 22px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px}.hero>div{flex:1 1 340px}.hero p{font-size:19px;margin:22px 0 32px;max-width:420px}
+.dash{position:relative;isolation:isolate;max-width:380px;margin:auto;padding-top:24px}
+.dash::before,.dash::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--ink)}.dash::before{width:150px;height:150px;top:0;right:4%;filter:blur(8px);opacity:.9}.dash::after{width:90px;height:90px;top:150px;left:-4%;filter:blur(8px);opacity:.3}
+.sum{padding:48px 32px;border-radius:32px;background:color-mix(in srgb,var(--bg) 48%,transparent);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 24px 48px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+.big{font-size:56px;font-weight:200;letter-spacing:-.055em;line-height:1;margin-top:12px}
+ul{list-style:none;margin-top:16px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg)}li{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}li:last-child{border:0}li span{flex:1}li i{font-style:normal;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}li b{font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--bg)}.card p{margin-top:6px}
+.narrow{max-width:400px;margin:auto;text-align:center}.price{font-size:64px;font-weight:200;letter-spacing:-.055em}.narrow li{justify-content:center}.narrow ul{margin:20px 0}
+label{display:block;text-align:left;font-size:13px;color:var(--mut);margin-bottom:12px}input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}input:focus{outline:2px solid var(--ink)}
+#msg{min-height:24px;margin-top:12px;font-size:14px}footer{text-align:center;padding:72px 24px;border-top:1px solid var(--line)}
+@keyframes up{from{opacity:0;translate:0 18px}}.hero>*{animation:up .65s cubic-bezier(.2,.8,.2,1) backwards}.hero>:last-child{animation-delay:.1s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav class="w"><span class="logo">easy<span>client</span></span><a class="btn ghost" href="#entrar">Entrar</a></nav>
+<section class="w hero"><div><h1>O fiado sem o caderno.</h1><p>Quem levou, quem pagou e quanto falta. Num toque, direto no celular.</p><a class="btn" href="https://wa.me/55XXXXXXXXXXX">Quero no meu comércio</a></div>
+<div role="img" aria-label="Painel do app com dados de exemplo"><div class="dash"><div class="sum"><p>Total a receber</p><div class="big">R$ 147,40</div></div><ul><li><i>M</i><span>Maria<small>deve</small></span><b>R$ 86,50</b></li><li><i>J</i><span>João<small>deve</small></span><b>R$ 42,00</b></li><li><i>C</i><span>Carla<small>deve</small></span><b>R$ 18,90</b></li></ul></div></div></section>
+<section class="w"><h2>Menos conta, mais controle.</h2><div class="grid"><div class="card"><h3>Cadastre</h3><p>O nome do cliente já basta.</p></div><div class="card"><h3>Anote</h3><p>Levou ou Pagou. O saldo se atualiza.</p></div><div class="card"><h3>Acompanhe</h3><p>Veja o total a receber e quem mais deve.</p></div></div></section>
+<section class="w"><h2>Um plano, um preço.</h2><div class="card narrow"><div class="price">R$ 57,90</div><p>por mês</p><ul><li>Clientes e anotações</li><li>Total a receber</li><li>Quem mais deve</li><li>Vendido e recebido no mês</li></ul><a class="btn" href="https://wa.me/55XXXXXXXXXXX">Quero assinar</a></div></section>
+<section class="w" id="entrar"><h2>Entrar na sua conta</h2><form class="card narrow" id="login"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" required></label><button class="btn">Entrar</button><p id="msg" role="status"></p></form></section>
+<footer><h2>Aposente o caderninho.</h2><a class="btn" href="https://wa.me/55XXXXXXXXXXX">Falar no WhatsApp</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const C=window.EC||{},msg=document.getElementById('msg'),form=document.getElementById('login');
+if(C.whatsapp)for(const a of document.querySelectorAll('a[href*="wa.me"]'))a.href='https://wa.me/'+C.whatsapp;
+const sb=C.url&&C.key&&window.supabase?supabase.createClient(C.url,C.key):null;
+sb?.auth.getSession().then(({data})=>{if(data.session){const a=document.querySelector('nav a');a.textContent='Abrir painel';a.href='app/'}});
+form.onsubmit=async e=>{
+  e.preventDefault();
+  if(!sb){msg.textContent='O login ainda não está ativo. Fale com a gente pelo WhatsApp.';return}
+  msg.textContent='Entrando…';
+  try{const{error}=await sb.auth.signInWithPassword({email:form.email.value,password:form.senha.value});
+    if(error)msg.textContent='Não foi possível entrar. Confira e-mail e senha.';else location.href='app/';
+  }catch{msg.textContent='Não foi possível entrar agora. Tente de novo.'}
+};
+</script></body></html>
